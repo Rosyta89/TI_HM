@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aviso de tu chica de TI</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--noche:#081a2e;--panel:#0f2b44;--hielo:#eaf6ff;--led:#46e0c4;--rojo:#ff5a6e;--oro:#ffd166}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;display:grid;place-items:center;padding:24px 14px;font:16px/1.6 Sora,system-ui,sans-serif;color:var(--hielo);
+background:radial-gradient(#46e0c422 1px,transparent 1.5px) 0 0/28px 28px,var(--noche)}
+main{width:min(640px,100%);background:var(--panel);border:1px solid #46e0c455;border-radius:20px;overflow:hidden}
+.luces{display:flex;justify-content:space-between;padding:0 18px;border-top:2px solid #6c8aa6}
+.luces i{width:11px;height:17px;border-radius:50%;background:var(--c);box-shadow:0 0 14px var(--c);animation:luz 1.8s infinite alternate}
+.luces i:nth-child(3n+1){--c:var(--rojo)}
+.luces i:nth-child(3n+2){--c:var(--oro);animation-delay:.6s}
+.luces i:nth-child(3n){--c:var(--led);animation-delay:1.2s}
+@keyframes luz{to{opacity:.35}}
+header,section{padding:26px clamp(20px,6vw,44px)}
+header{text-align:center}
+h1{font-size:clamp(1.6rem,6vw,2.3rem);font-weight:800;line-height:1.2}
+header p{margin-top:10px;color:var(--led);font-weight:600}
+section p+p{margin-top:14px}
+.fechas{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:20px 0}
+.fechas div{border:1px solid;border-radius:12px;padding:14px;text-align:center}
+.fechas b{display:block;font-size:1.3rem}
+.pausa{color:var(--oro)}.regreso{color:var(--led)}
+footer{text-align:center;padding:22px;background:#c92f47;color:#fff;font-weight:600}
+@media (prefers-reduced-motion:reduce){.luces i{animation:none}}
+
+#nieve{position:fixed;inset:0;pointer-events:none;z-index:5}
+#nieve span{position:absolute;top:-30px;animation:cae linear infinite;color:#eaf6ff}
+@keyframes cae{to{transform:translate(40px,110vh) rotate(360deg)}}
+main{animation:entra .9s ease-out both,brillo 3s ease-in-out infinite alternate}
+@keyframes entra{from{opacity:0;transform:translateY(40px) scale(.95)}}
+@keyframes brillo{from{box-shadow:0 0 12px #46e0c433}to{box-shadow:0 0 45px #46e0c488}}
+h1{background:linear-gradient(90deg,#eaf6ff,#46e0c4,#ffd166,#ff5a6e,#eaf6ff) 0 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:color 6s linear infinite}
+@keyframes color{to{background-position:300% 0}}
+.icono{display:inline-block;font-size:2.4rem;animation:flota 2s ease-in-out infinite alternate}
+@keyframes flota{to{transform:translateY(-10px) rotate(8deg)}}
+#arbol{margin-top:14px;font:700 15px/1.25 monospace;white-space:pre;color:var(--led)}
+#arbol b{animation:luz .9s infinite alternate}
+.fechas div{animation:late 1.6s ease-in-out infinite alternate}
+.fechas .regreso{animation-delay:.8s}
+@keyframes late{to{transform:scale(1.04);box-shadow:0 0 18px currentColor}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}#nieve{display:none}}
+
+:root{--noche:#020b14;--panel:#06182aee}
+body{background:linear-gradient(#46e0c412 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,#46e0c412 1px,transparent 1px) 0 0/32px 32px,var(--noche)}
+#matriz{position:fixed;inset:0;width:100%;height:100%;opacity:.35;z-index:-1}
+body{background-color:transparent}html{background:var(--noche)}
+main{position:relative;border-radius:8px;border-color:var(--led)}
+main::after{content:"";position:absolute;left:0;right:0;height:70px;top:-80px;background:linear-gradient(transparent,#46e0c42a,transparent);animation:escaner 5s linear infinite;pointer-events:none}
+@keyframes escaner{to{top:100%}}
+.barra{display:flex;gap:7px;align-items:center;padding:10px 14px;background:#0b2238;font:13px monospace;color:var(--led)}
+.barra i{width:11px;height:11px;border-radius:50%;background:var(--rojo)}.barra i:nth-child(2){background:var(--oro)}.barra i:nth-child(3){background:var(--led);margin-right:8px}
+#consola{margin-top:16px;text-align:left;font:13px/1.7 monospace;background:#000a;border:1px solid #46e0c455;border-radius:6px;padding:12px;min-height:118px;white-space:pre-wrap;color:var(--led)}
+.fechas div{border-radius:4px;background:#0006;font-family:monospace}
+footer{background:#000a;border-top:2px solid var(--rojo);color:var(--hielo)}
+@media (prefers-reduced-motion:reduce){main::after,#matriz{display:none}}
+</style>
+</head>
+<body>
+<main>
+<div class="barra" aria-hidden="true"><i></i><i></i><i></i>chica_ti@soporte:~</div>
+<div class="luces" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<header>
+<div class="icono" aria-hidden="true">🎅</div>
+<h1>💻 Aviso de su chica de Sistemas TI 🚀</h1>
+<p>¡Buenos días, equipo!</p>
+<div id="arbol" aria-hidden="true"></div>
+<div id="consola"></div>
+</header>
+<section>
+<p>Les aviso que estaré ausente presencialmente unos días. 🎄</p>
+<div class="fechas">
+<div class="pausa">Estaré ausente<b>23 y 24 de diciembre</b>Miércoles y jueves</div>
+<div class="regreso">Regreso<b>28 de diciembre</b>Lunes</div>
+</div>
+<p>Su chica de TI (sí, yo 😁) retomará operaciones presenciales el lunes 28 de diciembre.</p>
+<p>Mientras tanto, esperamos que todos los sistemas funcionen al 100%, que el WiFi no tenga crisis existenciales y que ningún equipo decida tomar vacaciones antes de tiempo. 😂</p>
+<p>Los temas que no sean urgentes y puedan esperar serán atendidos con mucho gusto a mi regreso.</p>
+</section>
+<footer>
+🎅 ¡Les deseo unas felices fiestas! Que disfruten mucho, descansen y recarguen baterías para cerrar el año con toda la energía.<br><br>
+¡Nos vemos en la siguiente actualización! ✨
+</footer>
+</main>
+<div id="nieve" aria-hidden="true"></div>
+<script>
+const r=Math.random;
+for(let i=0;i<45;i++){const e=document.createElement('span');e.textContent=['❄','•','❅','1','0'][i%5];
+e.style.cssText=`left:${r()*100}%;font-size:${8+r()*14}px;opacity:${.3+r()*.6};animation-duration:${6+r()*9}s;animation-delay:-${r()*12}s`;
+document.getElementById('nieve').append(e)}
+let t='<b style="color:#ffd166">★</b>\n';const c=['#ff5a6e','#ffd166','#eaf6ff'];
+for(let f=1;f<7;f++){for(let i=0;i<f*2+1;i++)t+=r()<.25?`<b style="color:${c[i%3]};animation-delay:-${r()}s">●</b>`:(r()<.5?'0':'1');t+='\n'}
+document.getElementById('arbol').innerHTML=t+'█';
+</script>
+<canvas id="matriz" aria-hidden="true"></canvas>
+<script>
+const cv=document.getElementById('matriz'),x=cv.getContext('2d');let gotas=[];
+function medir(){cv.width=innerWidth;cv.height=innerHeight;gotas=Array.from({length:Math.ceil(cv.width/16)},()=>Math.random()*50)}
+medir();addEventListener('resize',medir);
+setInterval(()=>{x.fillStyle='rgba(2,11,20,.12)';x.fillRect(0,0,cv.width,cv.height);x.fillStyle='#46e0c4';x.font='14px monospace';
+gotas.forEach((y,i)=>{x.fillText('01<>{}#*'[Math.random()*8|0],i*16,y*16);gotas[i]=y*16>cv.height&&Math.random()>.97?0:y+1})},70);
+const txt='> iniciando modo_navidad.exe\n> WiFi ........ sin crisis existenciales [OK]\n> equipos ..... sin vacaciones anticipadas [OK]\n> chica_TI .... ausente 23-24 dic\n> regreso ..... lunes 28 dic █';
+const con=document.getElementById('consola');let n=0;
+(function teclea(){con.textContent=txt.slice(0,++n);if(n<txt.length)setTimeout(teclea,35)})();
+</script>
+</body>
+</html>
